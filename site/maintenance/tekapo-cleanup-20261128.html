@@ -31,7 +31,7 @@ async function cleanup(){
   if(oldCfg){
    const text=decode(oldCfg), match=text.match(/^\[scenes\]\r?\n[\s\S]*?(?=^\[[^\]\r\n]+\]\r?$|(?![\s\S]))/m);
    if(match && !/^\[scenes\]\s*initialized=true\s*personal=\{\}\s*current=\{\}\s*$/.test(match[0])){
-    if(await digest(match[0])!=='ccd2b80741e7acb724779ada91e601d72c9367350836c9fea9d6628431ef176f')throw Error('Die alte Szenenbibliothek wurde verändert. Nichts gelöscht.');
+    if(await digest(match[0].trim())!=='6d8cacfb2c5d7eb25c82c12d773dc26ac77b8ff144f940eea2fda433077f897a')throw Error('Die alte Szenenbibliothek wurde verändert. Nichts gelöscht.');
     replacement={...oldCfg,timestamp:new Date(),contents:new TextEncoder().encode(text.replace(match[0],'[scenes]\n\ninitialized=true\npersonal={}\ncurrent={}\n\n'))};
    }
   }
