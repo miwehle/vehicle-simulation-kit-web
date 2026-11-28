@@ -4,7 +4,7 @@
     "version": 1,
     "path": "res://extensions/base_scene_installer/base_scene_installer.tscn",
     "companion": true,
-    "sha256": "8e9239ceb7d888b454d94d24b727917646598941dbcfc83d1754fcd03e1984f2",
+    "sha256": "07b6b127758d87beb8a59f1524c0fd337a13c08234eef57a96e122935650582c",
     "url": "base_scene_installer-1.zip"
   },
   "camera": {
@@ -20,7 +20,7 @@
     "version": 1,
     "path": "res://extensions/cessna172/cessna_extension.tscn",
     "companion": true,
-    "sha256": "026da823bc460573f53fdc8293e01f0f26c86415e5e05bbc80a79c1fe77042b8",
+    "sha256": "15b8a5f135f739fc47a620345a787e690e7ee8328dc779a0ea182727a597d542",
     "url": "cessna172-1.zip"
   },
   "collisions": {
@@ -70,7 +70,7 @@
     "bundled": true,
     "registration": "res://extensions/landspeeder/register.gd",
     "default_vehicle": "landspeeder",
-    "sha256": "908e924828c1b349a59e6e65ccc520de43780dffcf7392521d77773aa5dd0fdb",
+    "sha256": "a7c663c1f691349527125852346a1b4afade8770debcd1effd750fb67e763038",
     "url": "landspeeder-1.zip"
   },
   "multiplayer": {
@@ -102,7 +102,7 @@
         "reference_route": true
       }
     },
-    "sha256": "fe1bcc9e6ae42a40468baa3dd4088fb4e516a0c9e9a93ca8e7f10ccabaa0dd4d",
+    "sha256": "32e96b6b735845ca37ee8073f4370a07cd32ae292655b26b0d6c9a35a9c8eed4",
     "url": "oschersleben-1.zip"
   },
   "ringflug": {
