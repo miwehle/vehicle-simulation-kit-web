@@ -10,14 +10,14 @@ camera:
   version: 1
   path: res://extensions/camera/camera_extension.gd
   companion: true
-  sha256: ac708df640ca5db5300ee25e50b0be28b6a70998a90de3c9907f12001c18e273
+  sha256: 5c1d0c0a21c518c5927644f7ba988163b19c9ed9d1266411a7fe164150f8e206
   url: camera-1.zip
 cessna172:
   title: Cessna 172P · JSBSim
   version: 1
   path: res://extensions/cessna172/cessna_extension.gd
   companion: true
-  sha256: ddc78ea0655fe8e7316905830f6b37cdb5487b99e111033a1f50026f39b6bb66
+  sha256: 5af4894b66a5418b4b81a52f7f57fe0566cd0b5cf121ebf655d14e05d2a78396
   url: cessna172-1.zip
 collisions:
   title: Kollisionen
@@ -31,7 +31,7 @@ diagnostics:
   version: 1
   path: res://extensions/diagnostics/diagnostics.gd
   companion: true
-  sha256: 52eb29db2b5173e757f59c8fabcc9d2802c961dcd93e92bd5199d0d9e899b347
+  sha256: 56fb161422f711ec466b7aa967b74816f9afb2348a896fe6c29c7a6b8732ae2f
   url: diagnostics-1.zip
 f15:
   title: F-15C Eagle · JSBSim
@@ -40,7 +40,7 @@ f15:
   companion: true
   replay_visual: res://extensions/f15/f15_view.tscn
   replay_adapter: res://extensions/f15/recording_playback.gd
-  sha256: d9bd525863e3826dd699e39ba0be6429772cbdb5a8b7341642871721f509f287
+  sha256: 072c67a7aed35dcbe8ed62beaa40abe876151a6cf2f621495bffe40aa3ee7fa9
   url: f15-1.zip
 flight_path_assist:
   title: Flugassistent
@@ -71,7 +71,7 @@ landspeeder:
   registration: res://extensions/landspeeder/register.gd
   default_vehicle: landspeeder
   replay_visual: res://extensions/landspeeder/landspeeder.tscn
-  sha256: 885899f0c0339a33284a5b72261afc7963567d31c60ea429ff3a1f3baf637927
+  sha256: a63433544ec5cad42d8e8670a8795f89280416e91b3e689c825ad8485547d5f9
   url: landspeeder-1.zip
 multiplayer:
   title: Multiplayer
@@ -98,7 +98,7 @@ oschersleben:
       height_reference: 0
       height_datum: NHN
       reference_route: true
-  sha256: 79c3eb510052ed60b26d56e4628dde7df911a2652796ea9a092f5216a647e904
+  sha256: 42271e24575a9581ad1be05e102152e529b43ab4542b6523d6386b1ec21d0633
   url: oschersleben-1.zip
 replay:
   title: Wiedergabe
