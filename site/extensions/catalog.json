@@ -2,65 +2,75 @@
   "base_scene_installer": {
     "title": "Basisszenen-Installer",
     "version": 1,
-    "path": "res://extensions/base_scene_installer/base_scene_installer.tscn",
+    "path": "res://extensions/base_scene_installer/installer.gd",
     "companion": true,
-    "sha256": "07b6b127758d87beb8a59f1524c0fd337a13c08234eef57a96e122935650582c",
+    "sha256": "4711a7d68151ecc5dfd8e58b4cfc3cd6b16c14fdfd3044b7d8829cd72760b0a2",
     "url": "base_scene_installer-1.zip"
   },
   "camera": {
     "title": "Kamera",
     "version": 1,
-    "path": "res://extensions/camera/camera_extension.tscn",
+    "path": "res://extensions/camera/camera_extension.gd",
     "companion": true,
-    "sha256": "32b4a7ab4ec58445f701518bb94d5e9c157cb6ca25c87f126a7420648cb25fd9",
+    "sha256": "ac708df640ca5db5300ee25e50b0be28b6a70998a90de3c9907f12001c18e273",
     "url": "camera-1.zip"
   },
   "cessna172": {
     "title": "Cessna 172P · JSBSim",
     "version": 1,
-    "path": "res://extensions/cessna172/cessna_extension.tscn",
+    "path": "res://extensions/cessna172/cessna_extension.gd",
     "companion": true,
-    "sha256": "8abec571924f86f79ead96d3cbe56e5212524dff0f0fe9e8608529fa4cbfff71",
+    "sha256": "5af4894b66a5418b4b81a52f7f57fe0566cd0b5cf121ebf655d14e05d2a78396",
     "url": "cessna172-1.zip"
   },
   "collisions": {
     "title": "Kollisionen",
     "version": 1,
-    "path": "res://extensions/collisions/collisions.tscn",
+    "path": "res://extensions/collisions/collisions.gd",
     "companion": true,
-    "sha256": "90558c72992134edf8d100762b036d2c41965c563a0a02953fbeaacb7acb506f",
+    "sha256": "adbcc8cdd056b03893d00ddfc678ddacdf1dc7f8c60c0f046e739f96775ce96b",
     "url": "collisions-1.zip"
   },
   "diagnostics": {
     "title": "Diagnose",
     "version": 1,
-    "path": "res://extensions/diagnostics/diagnostics.tscn",
+    "path": "res://extensions/diagnostics/diagnostics.gd",
     "companion": true,
-    "sha256": "454e9bef89f3a53ffbe8f753ad87523098e6e98c21bc75094fcf4613d93be0f6",
+    "sha256": "52eb29db2b5173e757f59c8fabcc9d2802c961dcd93e92bd5199d0d9e899b347",
     "url": "diagnostics-1.zip"
+  },
+  "f15": {
+    "title": "F-15C Eagle · JSBSim",
+    "version": 1,
+    "path": "res://extensions/f15/f15_extension.gd",
+    "companion": true,
+    "replay_visual": "res://extensions/f15/f15_view.tscn",
+    "replay_adapter": "res://extensions/f15/recording_playback.gd",
+    "sha256": "0c0a2bdcf374c3d98773aaa98f2bf33a6106f6888048617c2c7d6a39c8e43261",
+    "url": "f15-1.zip"
   },
   "flight_path_assist": {
     "title": "Flugassistent",
     "version": 1,
-    "path": "res://extensions/flight_path_assist/flight_path_assist.tscn",
+    "path": "res://extensions/flight_path_assist/flight_path_assist.gd",
     "companion": true,
-    "sha256": "21af88899d0e08709ccc46d7102f7ca1cebf753874d06de24a2f79abffb138d6",
+    "sha256": "6904ed09cbdb73b1b6a17d5da86721cdaed34117b14efa61b0662c5a7590f210",
     "url": "flight_path_assist-1.zip"
   },
   "gamepad_monitor": {
     "title": "Gamepad Monitor",
     "version": 1,
-    "path": "res://extensions/gamepad_monitor/gamepad_monitor.tscn",
+    "path": "res://extensions/gamepad_monitor/monitor.gd",
     "companion": true,
-    "sha256": "b8afaa0079849ea10dd018b85d2981275f2a89b5a219bcfb228d763119e3aab2",
+    "sha256": "67fafcaed211b053d9fa4a0bf9061e20b47d19ae0ade2a069d9e42953d7cc630",
     "url": "gamepad_monitor-1.zip"
   },
   "grip_feedback": {
     "title": "Grip Feedback",
     "version": 1,
-    "path": "res://extensions/grip_feedback/grip_feedback.tscn",
+    "path": "res://extensions/grip_feedback/grip_feedback.gd",
     "companion": true,
-    "sha256": "a6c1fe0c0149d15d4717392bacb0f7a27f8eb1c19f5d3885321c05868710124d",
+    "sha256": "084351906292e12ac120f3d4bd744a2846d8afeb46b7d52c65a1d1091e3afeb6",
     "url": "grip_feedback-1.zip"
   },
   "landspeeder": {
@@ -70,15 +80,16 @@
     "bundled": true,
     "registration": "res://extensions/landspeeder/register.gd",
     "default_vehicle": "landspeeder",
-    "sha256": "03481f16b46e8db896a29bf97bddb0b2d8a18082c0ddaccaaf50ddc853ceec63",
+    "replay_visual": "res://extensions/landspeeder/landspeeder.tscn",
+    "sha256": "e834b295ab3b5eef3b48e60d888544d21461dc955a6f5bd74d2f5b4c283f0b1b",
     "url": "landspeeder-1.zip"
   },
   "multiplayer": {
     "title": "Multiplayer",
     "version": 1,
-    "path": "res://extensions/multiplayer/multiplayer.tscn",
+    "path": "res://extensions/multiplayer/multiplayer_session.gd",
     "companion": true,
-    "sha256": "6eb81c9a1b679bd07751d618d7e3cbbcec5c3f5248c126339873a7b255b77b2b",
+    "sha256": "1a8c18e95250b466d4845b1397b740b327b4bd0839e3a713f69c14e79c3de3e4",
     "url": "multiplayer-1.zip"
   },
   "oschersleben": {
@@ -102,8 +113,16 @@
         "reference_route": true
       }
     },
-    "sha256": "b1a3525e08164d7e5ad7edee693f4688d04476968166ca70716d1022a74b6306",
+    "sha256": "a1b435a901cdd64270024d8f4cb827e29b919b904651a78b7b7e2877dee72950",
     "url": "oschersleben-1.zip"
+  },
+  "replay": {
+    "title": "Wiedergabe",
+    "version": 1,
+    "path": "res://extensions/replay/replay.gd",
+    "companion": true,
+    "sha256": "da729af1bb7781e85f483febc0e0f446f36e5c045d2ec866fbb9000eb3f1340a",
+    "url": "replay-1.zip"
   },
   "ringflug": {
     "title": "Ringparcours",
@@ -112,15 +131,15 @@
     "component": "res://extensions/ringflug/course.tscn",
     "companion": false,
     "base_scene": "oschersleben",
-    "sha256": "1452c5e03246dc2b9f8677cda18bf221c5cd2132d32122c1d067dd461faeac21",
+    "sha256": "cad1719361128fbec00b114122499de7ac8098d95ff3d544c7789e9b27e7e66e",
     "url": "ringflug-1.zip"
   },
   "telemetry": {
-    "title": "Telemetrie",
+    "title": "Datenaufzeichnung",
     "version": 1,
-    "path": "res://extensions/telemetry/telemetry.tscn",
+    "path": "res://extensions/telemetry/data_recorder.gd",
     "companion": true,
-    "sha256": "f1dccc24d1e74d992c34e48d36dfe6531df49d1a0288018b89878a50e9f216a2",
+    "sha256": "1bee2dabc8fa9efb2159d4d3e429cccf470a677726c3b98c234eda00d96cb3d6",
     "url": "telemetry-1.zip"
   }
 }
