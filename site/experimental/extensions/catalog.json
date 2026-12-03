@@ -4,7 +4,7 @@
     "version": 1,
     "path": "res://extensions/base_scene_installer/installer.gd",
     "companion": true,
-    "sha256": "4711a7d68151ecc5dfd8e58b4cfc3cd6b16c14fdfd3044b7d8829cd72760b0a2",
+    "sha256": "1b12f474efb1e17e134cb56b666b62b0d2e3cd90e6c7f3c3584928e6342f5629",
     "url": "base_scene_installer-1.zip"
   },
   "camera": {
@@ -12,7 +12,7 @@
     "version": 1,
     "path": "res://extensions/camera/camera_extension.gd",
     "companion": true,
-    "sha256": "5c1d0c0a21c518c5927644f7ba988163b19c9ed9d1266411a7fe164150f8e206",
+    "sha256": "eaef5b00521c95bfbbb86acbdc3179f61e95158b9a754d856b1f0211812160d2",
     "url": "camera-1.zip"
   },
   "cessna172": {
@@ -36,7 +36,7 @@
     "version": 1,
     "path": "res://extensions/diagnostics/diagnostics.gd",
     "companion": true,
-    "sha256": "56fb161422f711ec466b7aa967b74816f9afb2348a896fe6c29c7a6b8732ae2f",
+    "sha256": "84c5d90ce172f0ef833e15f2fd06dbd104601d5dcb717ded7167de392cefc6b5",
     "url": "diagnostics-1.zip"
   },
   "f15": {
@@ -46,7 +46,7 @@
     "companion": true,
     "replay_visual": "res://extensions/f15/f15_view.tscn",
     "replay_adapter": "res://extensions/f15/recording_playback.gd",
-    "sha256": "072c67a7aed35dcbe8ed62beaa40abe876151a6cf2f621495bffe40aa3ee7fa9",
+    "sha256": "34040c64ab3e75c153ee0a8715644cdda41c4f52945f374f5e1308622672bd25",
     "url": "f15-1.zip"
   },
   "flight_path_assist": {
@@ -81,7 +81,7 @@
     "registration": "res://extensions/landspeeder/register.gd",
     "default_vehicle": "landspeeder",
     "replay_visual": "res://extensions/landspeeder/landspeeder.tscn",
-    "sha256": "a63433544ec5cad42d8e8670a8795f89280416e91b3e689c825ad8485547d5f9",
+    "sha256": "20c17702efb0ee4eb9a81d7795cfe0d93033e55f6af7954e94f0b3a335fa30ca",
     "url": "landspeeder-1.zip"
   },
   "multiplayer": {
@@ -113,7 +113,7 @@
         "reference_route": true
       }
     },
-    "sha256": "42271e24575a9581ad1be05e102152e529b43ab4542b6523d6386b1ec21d0633",
+    "sha256": "e6370a6e879907f6e9b66303a1e6a7e4b1e740bad64b300e2eed6d71ae7660fc",
     "url": "oschersleben-1.zip"
   },
   "replay": {
@@ -121,17 +121,17 @@
     "version": 1,
     "path": "res://extensions/replay/replay.gd",
     "companion": true,
-    "sha256": "da729af1bb7781e85f483febc0e0f446f36e5c045d2ec866fbb9000eb3f1340a",
+    "sha256": "d0dc96b93622170a20f9ebdab38a8c636d8debb4ee5329cd37e2d2e7ec3bf2e4",
     "url": "replay-1.zip"
   },
   "ringflug": {
     "title": "Ringparcours",
     "version": 1,
-    "path": "res://extensions/ringflug/ringflug.tscn",
+    "path": "res://extensions/ringflug/course.tscn",
     "component": "res://extensions/ringflug/course.tscn",
     "companion": false,
     "base_scene": "oschersleben",
-    "sha256": "cad1719361128fbec00b114122499de7ac8098d95ff3d544c7789e9b27e7e66e",
+    "sha256": "9cc45b58958020fa020db4cfcb3f0c8bd141cf35acf4103713633fd54f114208",
     "url": "ringflug-1.zip"
   },
   "telemetry": {
@@ -139,7 +139,7 @@
     "version": 1,
     "path": "res://extensions/telemetry/data_recorder.gd",
     "companion": true,
-    "sha256": "1bee2dabc8fa9efb2159d4d3e429cccf470a677726c3b98c234eda00d96cb3d6",
+    "sha256": "5520f7b0077cade5a19527c4b270625e937005c3fe043b623106760401aa99e4",
     "url": "telemetry-1.zip"
   }
 }
