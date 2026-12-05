@@ -3,7 +3,7 @@ base_scene_installer:
   version: 1
   path: res://extensions/base_scene_installer/installer.gd
   companion: true
-  sha256: 1b12f474efb1e17e134cb56b666b62b0d2e3cd90e6c7f3c3584928e6342f5629
+  sha256: 61b37f3888f09f1661225a36dce28472a25288179bdfc3c5bdf0fda18fc26859
   url: base_scene_installer-1.zip
 camera:
   title: Kamera
@@ -71,7 +71,7 @@ landspeeder:
   registration: res://extensions/landspeeder/register.gd
   default_vehicle: landspeeder
   replay_visual: res://extensions/landspeeder/landspeeder.tscn
-  sha256: 16194b1aa9b52bd417c2ca34b807adc3ebddd34112dd0253d02e92b387a87ba1
+  sha256: 8cd4fc127ed70a41c70ef3db58a3f7a2550bc8f64d80c1bfa1c7468271897e90
   url: landspeeder-1.zip
 multiplayer:
   title: Multiplayer
@@ -98,7 +98,7 @@ oschersleben:
       height_reference: 0
       height_datum: NHN
       reference_route: true
-  sha256: 21f1701c5fe29365f9c4b1c4ca8c65cd0edbda31c1b75ec553dfe8e384a63735
+  sha256: 0d460555374bff222375301c8056ff605eb4a03b672c8beb006688c34aa17540
   url: oschersleben-1.zip
 replay:
   title: Wiedergabe
