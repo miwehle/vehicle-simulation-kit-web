@@ -10,28 +10,28 @@ camera:
   version: 1
   path: res://extensions/camera/camera_extension.gd
   companion: true
-  sha256: eaef5b00521c95bfbbb86acbdc3179f61e95158b9a754d856b1f0211812160d2
+  sha256: 1b78525333b5b9c49d127c529b483a5c53564b56157ddac3b873d337a26b1290
   url: camera-1.zip
 cessna172:
   title: Cessna 172P · JSBSim
   version: 1
   path: res://extensions/cessna172/cessna_extension.gd
   companion: true
-  sha256: 5af4894b66a5418b4b81a52f7f57fe0566cd0b5cf121ebf655d14e05d2a78396
+  sha256: 45952ca4cfa8ab56eb683ba4ed1e424f55413d3d9d497278e2297c808addb17c
   url: cessna172-1.zip
 collisions:
   title: Kollisionen
   version: 1
   path: res://extensions/collisions/collisions.gd
   companion: true
-  sha256: adbcc8cdd056b03893d00ddfc678ddacdf1dc7f8c60c0f046e739f96775ce96b
+  sha256: 29f6f8af38552a77bdb62b7d703bc5ccb997eb7b3802adebc8a08de10fb08eb6
   url: collisions-1.zip
 diagnostics:
   title: Diagnose
   version: 1
   path: res://extensions/diagnostics/diagnostics.gd
   companion: true
-  sha256: 84c5d90ce172f0ef833e15f2fd06dbd104601d5dcb717ded7167de392cefc6b5
+  sha256: f8c79725d8f56e44bd73fcc778c32217ea1df14cc8b7f730f92ee8350205ca02
   url: diagnostics-1.zip
 f15:
   title: F-15C Eagle · JSBSim
@@ -40,7 +40,7 @@ f15:
   companion: true
   replay_visual: res://extensions/f15/f15_view.tscn
   replay_adapter: res://extensions/f15/recording_playback.gd
-  sha256: 34040c64ab3e75c153ee0a8715644cdda41c4f52945f374f5e1308622672bd25
+  sha256: fa2d15e8276b11598d7040e23fb166ab07447b452e974b979a58ff47a387ee5c
   url: f15-1.zip
 flight_path_assist:
   title: Flugassistent
@@ -54,14 +54,14 @@ gamepad_monitor:
   version: 1
   path: res://extensions/gamepad_monitor/monitor.gd
   companion: true
-  sha256: 67fafcaed211b053d9fa4a0bf9061e20b47d19ae0ade2a069d9e42953d7cc630
+  sha256: dde40a01728c961ed07e172fbca577cfc09aa72a3f002506228f829bb7cf9367
   url: gamepad_monitor-1.zip
 grip_feedback:
   title: Grip Feedback
   version: 1
   path: res://extensions/grip_feedback/grip_feedback.gd
   companion: true
-  sha256: 084351906292e12ac120f3d4bd744a2846d8afeb46b7d52c65a1d1091e3afeb6
+  sha256: 7f836ec38b33809925bb4b0e32f7cf8ac169404aecb496d96b5e97de3febda7a
   url: grip_feedback-1.zip
 landspeeder:
   title: Landspeeder
@@ -71,14 +71,14 @@ landspeeder:
   registration: res://extensions/landspeeder/register.gd
   default_vehicle: landspeeder
   replay_visual: res://extensions/landspeeder/landspeeder.tscn
-  sha256: 20c17702efb0ee4eb9a81d7795cfe0d93033e55f6af7954e94f0b3a335fa30ca
+  sha256: 16194b1aa9b52bd417c2ca34b807adc3ebddd34112dd0253d02e92b387a87ba1
   url: landspeeder-1.zip
 multiplayer:
   title: Multiplayer
   version: 1
   path: res://extensions/multiplayer/multiplayer_session.gd
   companion: true
-  sha256: 1a8c18e95250b466d4845b1397b740b327b4bd0839e3a713f69c14e79c3de3e4
+  sha256: a8a9025ebb33e218b01904701d367da48a0346353af332f2291629cd866afd97
   url: multiplayer-1.zip
 oschersleben:
   title: Oschersleben
@@ -98,14 +98,14 @@ oschersleben:
       height_reference: 0
       height_datum: NHN
       reference_route: true
-  sha256: e6370a6e879907f6e9b66303a1e6a7e4b1e740bad64b300e2eed6d71ae7660fc
+  sha256: 21f1701c5fe29365f9c4b1c4ca8c65cd0edbda31c1b75ec553dfe8e384a63735
   url: oschersleben-1.zip
 replay:
   title: Wiedergabe
   version: 1
   path: res://extensions/replay/replay.gd
   companion: true
-  sha256: d0dc96b93622170a20f9ebdab38a8c636d8debb4ee5329cd37e2d2e7ec3bf2e4
+  sha256: f270d1027f164f69595e38d479ae32be4811b47fd5d31e5fb198e7396955290f
   url: replay-1.zip
 ringflug:
   title: Ringparcours
@@ -121,5 +121,15 @@ telemetry:
   version: 1
   path: res://extensions/telemetry/data_recorder.gd
   companion: true
-  sha256: 5520f7b0077cade5a19527c4b270625e937005c3fe043b623106760401aa99e4
+  sha256: d6151854b134f45fca82e946d73cba86ddf2b0dc60423bfadbe682815eee13a1
   url: telemetry-1.zip
+video_export:
+  title: Videoexport (Windows)
+  version: 1
+  path: res://extensions/video_export/video_export.gd
+  companion: true
+  description: Erstellt aus einer geöffneten Flugaufzeichnung ein MP4 mit der gewählten
+    Kamera und dem Wiedergabeton. Benötigt FFmpeg.
+  platform: windows
+  sha256: 37bba0d945a597530bf55f206deedbc8fb00c5a08a77cfe871732cb049291ae0
+  url: video_export-1.zip
