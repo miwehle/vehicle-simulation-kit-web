@@ -12,7 +12,7 @@
     "version": 1,
     "path": "res://extensions/camera/camera_extension.gd",
     "companion": true,
-    "sha256": "1b78525333b5b9c49d127c529b483a5c53564b56157ddac3b873d337a26b1290",
+    "sha256": "b5621d5602304852dafdd8dc8720c374628859659889de90930930cd8329be22",
     "url": "camera-1.zip"
   },
   "cessna172": {
@@ -46,7 +46,7 @@
     "companion": true,
     "replay_visual": "res://extensions/f15/f15_view.tscn",
     "replay_adapter": "res://extensions/f15/recording_playback.gd",
-    "sha256": "fa2d15e8276b11598d7040e23fb166ab07447b452e974b979a58ff47a387ee5c",
+    "sha256": "f863b5862a2bb297453d7e7245006318aacd4728d02af48434b93755dbed8556",
     "url": "f15-1.zip"
   },
   "flight_path_assist": {
@@ -81,7 +81,7 @@
     "registration": "res://extensions/landspeeder/register.gd",
     "default_vehicle": "landspeeder",
     "replay_visual": "res://extensions/landspeeder/landspeeder.tscn",
-    "sha256": "8cd4fc127ed70a41c70ef3db58a3f7a2550bc8f64d80c1bfa1c7468271897e90",
+    "sha256": "e05937050d91d75f66cba08d3ac0b0413001bc34128e6a66ad0b4a01743ae33f",
     "url": "landspeeder-1.zip"
   },
   "multiplayer": {
@@ -89,8 +89,19 @@
     "version": 1,
     "path": "res://extensions/multiplayer/multiplayer_session.gd",
     "companion": true,
-    "sha256": "a8a9025ebb33e218b01904701d367da48a0346353af332f2291629cd866afd97",
+    "sha256": "29c0e767d10813cb14e2b52e80617547930d20c52a6f6df90025e1a21e0dcb0b",
     "url": "multiplayer-1.zip"
+  },
+  "multiplayer_vsd": {
+    "title": "Multiplayer-VSD",
+    "version": 1,
+    "path": "res://extensions/multiplayer_vsd/vsd_extension.gd",
+    "companion": true,
+    "requires": "multiplayer",
+    "platform": "web",
+    "description": "VSD im F-15C-Cockpit. Multiplayer zuerst aktivieren und einem Raum beitreten. Steuerkreuz links schaltet kurz zwischen TWS und STT um. Halten ändert die VSD-Größe.",
+    "sha256": "998cbfe70cd2705e4a06d8d118ed14f32371f20f7c80f3d32a957d34d0260651",
+    "url": "multiplayer_vsd-1.zip"
   },
   "oschersleben": {
     "title": "Oschersleben",
@@ -113,7 +124,7 @@
         "reference_route": true
       }
     },
-    "sha256": "0d460555374bff222375301c8056ff605eb4a03b672c8beb006688c34aa17540",
+    "sha256": "cad8e43ebbb8d39b2ac75a33cce5fde55646e3c020d630b9cf62d90bfdc95f76",
     "url": "oschersleben-1.zip"
   },
   "replay": {
