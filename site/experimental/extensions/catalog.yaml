@@ -10,14 +10,15 @@ camera:
   version: 1
   path: res://extensions/camera/camera_extension.gd
   companion: true
-  sha256: b5621d5602304852dafdd8dc8720c374628859659889de90930930cd8329be22
+  sha256: 46d3c1816e105a6353b2b93d5ab0f16519d5e2b99475f5d77436b8b777fbbf7a
   url: camera-1.zip
 cessna172:
   title: Cessna 172P · JSBSim
   version: 1
   path: res://extensions/cessna172/cessna_extension.gd
   companion: true
-  sha256: 45952ca4cfa8ab56eb683ba4ed1e424f55413d3d9d497278e2297c808addb17c
+  replay_visual: res://extensions/cessna172/cessna_view.tscn
+  sha256: 53ecef64ebda92864c8d7127a4e5fe7e5596607095578355dcb13a6c04c6a143
   url: cessna172-1.zip
 collisions:
   title: Kollisionen
@@ -40,7 +41,7 @@ f15:
   companion: true
   replay_visual: res://extensions/f15/f15_view.tscn
   replay_adapter: res://extensions/f15/recording_playback.gd
-  sha256: f863b5862a2bb297453d7e7245006318aacd4728d02af48434b93755dbed8556
+  sha256: aa28a41c915b3109ee3b51178ac7f28b29b33bd55ea8e48f7c98756ea27dc1ce
   url: f15-1.zip
 flight_path_assist:
   title: Flugassistent
@@ -71,14 +72,14 @@ landspeeder:
   registration: res://extensions/landspeeder/register.gd
   default_vehicle: landspeeder
   replay_visual: res://extensions/landspeeder/landspeeder.tscn
-  sha256: e05937050d91d75f66cba08d3ac0b0413001bc34128e6a66ad0b4a01743ae33f
+  sha256: 792da54419e8ac56821eb87ae9f4ace6e3252bc23d6d59750dcdc898140ca5c1
   url: landspeeder-1.zip
 multiplayer:
   title: Multiplayer
   version: 1
   path: res://extensions/multiplayer/multiplayer_session.gd
   companion: true
-  sha256: 29c0e767d10813cb14e2b52e80617547930d20c52a6f6df90025e1a21e0dcb0b
+  sha256: 07a3337b7bc1b1aa6ed5daea06e8f259f55f75641364f0b84f6358446c458d4e
   url: multiplayer-1.zip
 multiplayer_vsd:
   title: Multiplayer-VSD
@@ -86,11 +87,11 @@ multiplayer_vsd:
   path: res://extensions/multiplayer_vsd/vsd_extension.gd
   companion: true
   requires: multiplayer
-  platform: web
   description: VSD im F-15C-Cockpit. Multiplayer zuerst aktivieren und einem Raum
-    beitreten. Steuerkreuz links schaltet kurz zwischen TWS und STT um. Halten ändert
-    die VSD-Größe.
-  sha256: 998cbfe70cd2705e4a06d8d118ed14f32371f20f7c80f3d32a957d34d0260651
+    beitreten oder den Testflieger starten. Steuerkreuz links vergrößert das VSD in
+    der Pilotensicht. Bei großem VSD wechselt jeder weitere Druck zwischen TWS und
+    STT, sofern ein Kontakt erfasst werden kann.
+  sha256: 8612385c5ff7fbfb16a25447766499e391a55fb096bfa0b9f60e8c80911609d1
   url: multiplayer_vsd-1.zip
 oschersleben:
   title: Oschersleben
@@ -110,14 +111,14 @@ oschersleben:
       height_reference: 0
       height_datum: NHN
       reference_route: true
-  sha256: cad8e43ebbb8d39b2ac75a33cce5fde55646e3c020d630b9cf62d90bfdc95f76
+  sha256: ce64c9f5fa835bb44286947b1fef83b63ad677518608dae72a6701da61d57984
   url: oschersleben-1.zip
 replay:
   title: Wiedergabe
   version: 1
   path: res://extensions/replay/replay.gd
   companion: true
-  sha256: f270d1027f164f69595e38d479ae32be4811b47fd5d31e5fb198e7396955290f
+  sha256: b2d604e205ddaa28077882b42562dc977356ba11bd2e3104c56acac814ad2471
   url: replay-1.zip
 ringflug:
   title: Ringparcours
@@ -126,14 +127,14 @@ ringflug:
   component: res://extensions/ringflug/course.tscn
   companion: false
   base_scene: oschersleben
-  sha256: 9cc45b58958020fa020db4cfcb3f0c8bd141cf35acf4103713633fd54f114208
+  sha256: 4ef87c1f65e835abc4f22681caad350c13b60e5f6903fce243ffd90ef49f3a80
   url: ringflug-1.zip
 telemetry:
   title: Datenaufzeichnung
   version: 1
   path: res://extensions/telemetry/data_recorder.gd
   companion: true
-  sha256: d6151854b134f45fca82e946d73cba86ddf2b0dc60423bfadbe682815eee13a1
+  sha256: aa10be98c593aa45740141f0b7d3101adafa0f67cdfef228043a312456f736a2
   url: telemetry-1.zip
 video_export:
   title: Videoexport (Windows)
