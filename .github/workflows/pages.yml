@@ -7,6 +7,7 @@ on:
       - "site/**"
       - "design/**"
       - ".github/workflows/pages.yml"
+      - "scripts/prepare_flight_profiles.py"
   workflow_dispatch:
 
 permissions:
@@ -32,14 +33,11 @@ jobs:
       - name: Include design previews
         run: cp -R design site/design
 
-      - name: Include experimental Tekapo landscape
-        run: |
-          mkdir -p site/experimental-landscape
-          curl --fail --location --retry 3 --output site/experimental-landscape/tekapo_full_detail_streaming-3.zip https://github.com/miwehle/vehicle-simulation-kit-web/releases/download/bases-tekapo-full-detail-streaming-help-656d4a0/tekapo_full_detail_streaming-3.zip
-          echo "f17bf91b73ee1fd7d3092fb1d7555fabb66d472ab2134b6e20fa76a77913afe5  site/experimental-landscape/tekapo_full_detail_streaming-3.zip" | sha256sum --check
-          cat > site/experimental-landscape/flight.json <<JSON
-          {"api": 1, "title": "Cessna 172P - Lake Tekapo", "vehicle": "cessna172", "extension": "cessna172", "base": "tekapo_full_detail_streaming", "package": {"id": "tekapo_full_detail_streaming", "url": "tekapo_full_detail_streaming-3.zip", "bytes": 556444526, "sha256": "f17bf91b73ee1fd7d3092fb1d7555fabb66d472ab2134b6e20fa76a77913afe5"}}
-          JSON
+      - name: Prepare Lake Tekapo flight profiles
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases" | python3 scripts/prepare_flight_profiles.py
 
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -48,3 +46,14 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Flight links
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          site="${PAGES_URL%/}/experimental/"
+          {
+            echo '### Einfach fliegen am Lake Tekapo'
+            echo "- [Cessna 172P](${site}?flight=../experimental-landscape/flight.json)"
+            echo "- [F-15C](${site}?flight=../experimental-landscape/f15-flight.json)"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -9,3 +9,10 @@ Die Simulation wird nach dem ersten Deployment unter
 
 Der Ordner `site/` wird automatisch erzeugt. Änderungen daran werden nicht von Hand
 gepflegt.
+
+## Einfach fliegen am Lake Tekapo
+
+- [Cessna 172P](https://miwehle.github.io/vehicle-simulation-kit-web/experimental/?flight=../experimental-landscape/flight.json)
+- [F-15C](https://miwehle.github.io/vehicle-simulation-kit-web/experimental/?flight=../experimental-landscape/f15-flight.json)
+
+Beim Pages-Deploy wird das neueste veröffentlichte Tekapo-Release mit einem Tag nach dem Muster `bases-tekapo-full-detail-streaming-*` verwendet. Es liefert ein ZIP namens `tekapo_full_detail_streaming-<Version>.zip`. GitHub liefert Größe und SHA-256 des Assets. Der Deploy prüft das ZIP und erzeugt die beiden Flugprofile mit demselben Landschaftspaket.
