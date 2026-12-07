@@ -35,10 +35,10 @@ jobs:
       - name: Include experimental Tekapo landscape
         run: |
           mkdir -p site/experimental-landscape
-          curl --fail --location --retry 3 --output site/experimental-landscape/tekapo_full_detail_streaming-2.zip https://github.com/miwehle/veski-tekapo-web/releases/download/tekapo-base-scene-236577e/tekapo_full_detail_streaming-2.zip
-          echo "af369c56fe6854866f7ffd1c71a36525111d09bb6174cc9a1352cd8ae205173e  site/experimental-landscape/tekapo_full_detail_streaming-2.zip" | sha256sum --check
+          curl --fail --location --retry 3 --output site/experimental-landscape/tekapo_full_detail_streaming-3.zip https://github.com/miwehle/vehicle-simulation-kit-web/releases/download/bases-tekapo-full-detail-streaming-help-656d4a0/tekapo_full_detail_streaming-3.zip
+          echo "f17bf91b73ee1fd7d3092fb1d7555fabb66d472ab2134b6e20fa76a77913afe5  site/experimental-landscape/tekapo_full_detail_streaming-3.zip" | sha256sum --check
           cat > site/experimental-landscape/flight.json <<JSON
-          {"api": 1, "title": "Cessna 172P - Lake Tekapo", "vehicle": "cessna172", "extension": "cessna172", "base": "tekapo_full_detail_streaming", "package": {"id": "tekapo_full_detail_streaming", "url": "tekapo_full_detail_streaming-2.zip", "bytes": 556449686, "sha256": "af369c56fe6854866f7ffd1c71a36525111d09bb6174cc9a1352cd8ae205173e"}}
+          {"api": 1, "title": "Cessna 172P - Lake Tekapo", "vehicle": "cessna172", "extension": "cessna172", "base": "tekapo_full_detail_streaming", "package": {"id": "tekapo_full_detail_streaming", "url": "tekapo_full_detail_streaming-3.zip", "bytes": 556444526, "sha256": "f17bf91b73ee1fd7d3092fb1d7555fabb66d472ab2134b6e20fa76a77913afe5"}}
           JSON
 
       - uses: actions/upload-pages-artifact@v4
