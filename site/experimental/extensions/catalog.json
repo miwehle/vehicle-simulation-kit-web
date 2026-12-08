@@ -4,6 +4,7 @@
     "version": 1,
     "path": "res://extensions/base_scene_installer/installer.gd",
     "companion": true,
+    "extra_for": "base",
     "sha256": "61b37f3888f09f1661225a36dce28472a25288179bdfc3c5bdf0fda18fc26859",
     "url": "base_scene_installer-1.zip"
   },
@@ -12,6 +13,7 @@
     "version": 1,
     "path": "res://extensions/camera/camera_extension.gd",
     "companion": true,
+    "extra_for": "vehicle",
     "sha256": "46d3c1816e105a6353b2b93d5ab0f16519d5e2b99475f5d77436b8b777fbbf7a",
     "url": "camera-1.zip"
   },
@@ -21,7 +23,8 @@
     "path": "res://extensions/cessna172/cessna_extension.gd",
     "companion": true,
     "replay_visual": "res://extensions/cessna172/cessna_view.tscn",
-    "sha256": "53ecef64ebda92864c8d7127a4e5fe7e5596607095578355dcb13a6c04c6a143",
+    "provides_vehicle": true,
+    "sha256": "c6ac372c57061ae141670a805b761b97308026e5b086188805bd48dee36e3923",
     "url": "cessna172-1.zip"
   },
   "collisions": {
@@ -29,6 +32,7 @@
     "version": 1,
     "path": "res://extensions/collisions/collisions.gd",
     "companion": true,
+    "base_scene": "oschersleben",
     "sha256": "29f6f8af38552a77bdb62b7d703bc5ccb997eb7b3802adebc8a08de10fb08eb6",
     "url": "collisions-1.zip"
   },
@@ -45,9 +49,10 @@
     "version": 1,
     "path": "res://extensions/f15/f15_extension.gd",
     "companion": true,
+    "provides_vehicle": true,
     "replay_visual": "res://extensions/f15/f15_view.tscn",
     "replay_adapter": "res://extensions/f15/recording_playback.gd",
-    "sha256": "aa28a41c915b3109ee3b51178ac7f28b29b33bd55ea8e48f7c98756ea27dc1ce",
+    "sha256": "970e056b9c495840a1df9abd23c1ce5dfc8357e9feb20864cbcd37e1c1a9d593",
     "url": "f15-1.zip"
   },
   "flight_path_assist": {
@@ -55,6 +60,7 @@
     "version": 1,
     "path": "res://extensions/flight_path_assist/flight_path_assist.gd",
     "companion": true,
+    "vehicle": "landspeeder",
     "sha256": "6904ed09cbdb73b1b6a17d5da86721cdaed34117b14efa61b0662c5a7590f210",
     "url": "flight_path_assist-1.zip"
   },
@@ -71,6 +77,7 @@
     "version": 1,
     "path": "res://extensions/grip_feedback/grip_feedback.gd",
     "companion": true,
+    "vehicle": "landspeeder",
     "sha256": "7f836ec38b33809925bb4b0e32f7cf8ac169404aecb496d96b5e97de3febda7a",
     "url": "grip_feedback-1.zip"
   },
@@ -82,7 +89,7 @@
     "registration": "res://extensions/landspeeder/register.gd",
     "default_vehicle": "landspeeder",
     "replay_visual": "res://extensions/landspeeder/landspeeder.tscn",
-    "sha256": "792da54419e8ac56821eb87ae9f4ace6e3252bc23d6d59750dcdc898140ca5c1",
+    "sha256": "74c139476d2bb260a47555f7037bbedd9a17e92aafe049bf9ab11379bb8211ea",
     "url": "landspeeder-1.zip"
   },
   "multiplayer": {
@@ -97,10 +104,11 @@
     "title": "Multiplayer-VSD",
     "version": 1,
     "path": "res://extensions/multiplayer_vsd/vsd_extension.gd",
-    "companion": true,
+    "companion": false,
+    "vehicle": "f15",
     "requires": "multiplayer",
     "description": "VSD im F-15C-Cockpit. Multiplayer zuerst aktivieren und einem Raum beitreten oder den Testflieger starten. Steuerkreuz links vergrößert das VSD in der Pilotensicht. Bei großem VSD wechselt jeder weitere Druck zwischen TWS und STT, sofern ein Kontakt erfasst werden kann.",
-    "sha256": "8612385c5ff7fbfb16a25447766499e391a55fb096bfa0b9f60e8c80911609d1",
+    "sha256": "cd55885d88a3c401958d56a5aecedc3738ad97c6e973f6e1ac549caa9db327f0",
     "url": "multiplayer_vsd-1.zip"
   },
   "oschersleben": {
@@ -124,7 +132,7 @@
         "reference_route": true
       }
     },
-    "sha256": "ce64c9f5fa835bb44286947b1fef83b63ad677518608dae72a6701da61d57984",
+    "sha256": "983dd6377ea1040c2fe8c226259f112ef03c668483babc33a7b68855d10a41c2",
     "url": "oschersleben-1.zip"
   },
   "replay": {
@@ -132,6 +140,7 @@
     "version": 1,
     "path": "res://extensions/replay/replay.gd",
     "companion": true,
+    "extra_for": "vehicle",
     "sha256": "b2d604e205ddaa28077882b42562dc977356ba11bd2e3104c56acac814ad2471",
     "url": "replay-1.zip"
   },
@@ -150,6 +159,7 @@
     "version": 1,
     "path": "res://extensions/telemetry/data_recorder.gd",
     "companion": true,
+    "extra_for": "vehicle",
     "sha256": "aa10be98c593aa45740141f0b7d3101adafa0f67cdfef228043a312456f736a2",
     "url": "telemetry-1.zip"
   },
