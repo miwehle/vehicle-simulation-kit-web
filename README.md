@@ -16,3 +16,5 @@ gepflegt.
 - [F-15C](https://miwehle.github.io/vehicle-simulation-kit-web/experimental/?flight=../experimental-landscape/f15-flight.json)
 
 Beim Pages-Deploy wird das neueste veröffentlichte Tekapo-Release mit einem Tag nach dem Muster `bases-tekapo-full-detail-streaming-*` verwendet. Es liefert ein ZIP namens `tekapo_full_detail_streaming-<Version>.zip`. GitHub liefert Größe und SHA-256 des Assets. Der Deploy prüft das ZIP und erzeugt die beiden Flugprofile mit demselben Landschaftspaket.
+
+Der Deploy erzeugt auch die [Tekapo-Downloadseite](https://miwehle.github.io/vehicle-simulation-kit-web/tekapo-downloads.html). Gibt es ein veröffentlichtes Asset namens `tekapo_full_detail_streaming-<Version>-bc1.zip` zur selben Paketversion, bietet die Seite beide Varianten an. Die Downloadlinks zeigen direkt auf die Release-Assets.
