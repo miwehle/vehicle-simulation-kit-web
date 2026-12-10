@@ -1,5 +1,6 @@
 """Publish the Lake Tekapo package and flight profiles for the experimental app."""
 import hashlib
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -15,20 +16,27 @@ FLIGHTS = (
 )
 
 
-def latest_tekapo_asset(pages):
-    releases = (release for page in pages for release in page
-                if release["tag_name"].startswith(RELEASE_PREFIX) and release["published_at"] and not release["draft"])
-    release = max(releases, key=lambda item: item["published_at"], default=None)
-    if release is None:
+def latest_tekapo_assets(pages):
+    releases = sorted(
+        (release for page in pages for release in page
+         if release["tag_name"].startswith(RELEASE_PREFIX) and release["published_at"] and not release["draft"]),
+        key=lambda item: item["published_at"], reverse=True,
+    )
+    if not releases:
         raise ValueError("No published Tekapo streaming release found")
+    release = releases[0]
     assets = [asset for asset in release["assets"]
               if re.fullmatch(rf"{LANDSCAPE}-[0-9]+\.zip", asset["name"])]
     if len(assets) != 1 or assets[0]["state"] != "uploaded":
         raise ValueError(f"{release['tag_name']} must contain one uploaded Tekapo streaming ZIP")
-    return assets[0]
+    jpeg = assets[0]
+    bc1_name = jpeg["name"].removesuffix(".zip") + "-bc1.zip"
+    bc1 = next((asset for candidate in releases for asset in candidate["assets"]
+                if asset["name"] == bc1_name and asset["state"] == "uploaded"), None)
+    return jpeg, bc1
 
 
-def prepare(site, asset):
+def prepare(site, asset, bc1=None):
     extensions = site / "experimental/extensions"
     catalog = json.loads((extensions / "catalog.json").read_text(encoding="utf-8"))
     for extension in ("base_scene_installer", *(id for _, id, _ in FLIGHTS)):
@@ -53,11 +61,38 @@ def prepare(site, asset):
     if manifest["api"] != 1 or manifest["id"] != LANDSCAPE or LANDSCAPE not in manifest["bases"]:
         raise ValueError("The Tekapo ZIP does not provide the expected landscape")
 
-    description = dict(id=LANDSCAPE, url=package.name, bytes=asset["size"], sha256=actual)
+    description = dict(id=LANDSCAPE, url=package.name, bytes=asset["size"], sha256=actual, texture_format="jpeg")
     for filename, aircraft, title in FLIGHTS:
         profile = dict(api=1, title=title, vehicle=aircraft, extension=aircraft, base=LANDSCAPE, package=description)
         (area / filename).write_text(json.dumps(profile) + "\n", encoding="utf-8", newline="\n")
+    write_downloads(site, asset, bc1)
+
+
+def write_downloads(site, jpeg, bc1):
+    def download(format_id, name, asset):
+        if asset is None:
+            return f'<p id="{format_id}">{name} ist noch nicht veröffentlicht.</p>'
+        url = escape(asset["browser_download_url"], quote=True)
+        size = f'{round(asset["size"] / 1_000_000):,}'.replace(",", ".")
+        return f'<p id="{format_id}"><a href="{url}">{name} herunterladen</a> ({size} MB)</p>'
+
+    text = f"""<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lake Tekapo herunterladen</title>
+<style>
+body {{ font: 1.1rem/1.5 system-ui; max-width: 42rem; margin: 3rem auto; padding: 0 1rem; color-scheme: dark; background: #101923; color: #eef4fa; }}
+a {{ color: #65d8ff; }} p:target {{ border-inline-start: .2rem solid #65d8ff; padding-inline-start: .75rem; }}
+</style>
+<h1>Lake Tekapo herunterladen</h1>
+{download("bc1", "BC1", bc1)}
+{download("jpeg", "JPEG", jpeg)}
+<p>Wähle die ZIP-Datei in VeSKi unter Workbench → Erweiterungen → Basisszenen-Installer → Aus Datei installieren aus.</p>
+</html>
+"""
+    (site / "tekapo-downloads.html").write_text(text, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
-    prepare(Path("site"), latest_tekapo_asset(json.load(sys.stdin)))
+    prepare(Path("site"), *latest_tekapo_assets(json.load(sys.stdin)))
