@@ -5,7 +5,7 @@
     "path": "res://extensions/base_scene_installer/installer.gd",
     "companion": true,
     "extra_for": "base",
-    "sha256": "61b37f3888f09f1661225a36dce28472a25288179bdfc3c5bdf0fda18fc26859",
+    "sha256": "a42f1693c5a0086b776298148c1f84a1a21d7d03a44811f7b78d811809655b9b",
     "url": "base_scene_installer-1.zip"
   },
   "camera": {
@@ -14,7 +14,7 @@
     "path": "res://extensions/camera/camera_extension.gd",
     "companion": true,
     "extra_for": "vehicle",
-    "sha256": "46d3c1816e105a6353b2b93d5ab0f16519d5e2b99475f5d77436b8b777fbbf7a",
+    "sha256": "4446e63a372297737e85e5eb08141a072984bdc13132cbb16125b6d9899e915a",
     "url": "camera-1.zip"
   },
   "cessna172": {
@@ -24,7 +24,7 @@
     "companion": true,
     "replay_visual": "res://extensions/cessna172/cessna_view.tscn",
     "provides_vehicle": true,
-    "sha256": "c6ac372c57061ae141670a805b761b97308026e5b086188805bd48dee36e3923",
+    "sha256": "b462763d5004c3ab84e6f21459325343d0ddde2465803aca27ddea6a750a7f42",
     "url": "cessna172-1.zip"
   },
   "collisions": {
@@ -52,7 +52,7 @@
     "provides_vehicle": true,
     "replay_visual": "res://extensions/f15/f15_view.tscn",
     "replay_adapter": "res://extensions/f15/recording_playback.gd",
-    "sha256": "970e056b9c495840a1df9abd23c1ce5dfc8357e9feb20864cbcd37e1c1a9d593",
+    "sha256": "fa8c42887035c23445e895f54e0d9b981454aea976d89d059493645aab003718",
     "url": "f15-1.zip"
   },
   "flight_path_assist": {
@@ -89,7 +89,7 @@
     "registration": "res://extensions/landspeeder/register.gd",
     "default_vehicle": "landspeeder",
     "replay_visual": "res://extensions/landspeeder/landspeeder.tscn",
-    "sha256": "74c139476d2bb260a47555f7037bbedd9a17e92aafe049bf9ab11379bb8211ea",
+    "sha256": "0d2fc659e83ee58e3ca36884f4e183f402542633d86b931b5d3ee9876dba64f0",
     "url": "landspeeder-1.zip"
   },
   "multiplayer": {
@@ -110,6 +110,15 @@
     "description": "VSD im F-15C-Cockpit. Multiplayer zuerst aktivieren und einem Raum beitreten oder den Testflieger starten. Steuerkreuz links vergrößert das VSD in der Pilotensicht. Bei großem VSD wechselt jeder weitere Druck zwischen TWS und STT, sofern ein Kontakt erfasst werden kann.",
     "sha256": "cd55885d88a3c401958d56a5aecedc3738ad97c6e973f6e1ac549caa9db327f0",
     "url": "multiplayer_vsd-1.zip"
+  },
+  "music": {
+    "title": "Musik",
+    "version": 1,
+    "path": "res://extensions/music/music.gd",
+    "companion": true,
+    "description": "Spielt lokal hinzugefügte Musik während der Simulation ab.",
+    "sha256": "2a0af6faadff5d652fbe36493dc2c1d27c9ff13968e71108e982ffc8d59bf24e",
+    "url": "music-1.zip"
   },
   "oschersleben": {
     "title": "Oschersleben",
@@ -132,7 +141,7 @@
         "reference_route": true
       }
     },
-    "sha256": "983dd6377ea1040c2fe8c226259f112ef03c668483babc33a7b68855d10a41c2",
+    "sha256": "e21595b7b9f10e17339cf37ad5b3a0cfec73888af20fcc3c103a40bd7dc10217",
     "url": "oschersleben-1.zip"
   },
   "replay": {
