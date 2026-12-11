@@ -1,118 +1,119 @@
 base_scene_installer:
   title: Basisszenen-Installer
   version: 1
-  path: res://extensions/base_scene_installer/installer.gd
-  companion: true
+  entry: res://extensions/base_scene_installer/installer.gd
   extra_for: base
   sha256: a42f1693c5a0086b776298148c1f84a1a21d7d03a44811f7b78d811809655b9b
   url: base_scene_installer-1.zip
 camera:
   title: Kamera
   version: 1
-  path: res://extensions/camera/camera_extension.gd
-  companion: true
+  entry: res://extensions/camera/camera_extension.gd
   extra_for: vehicle
-  sha256: 4446e63a372297737e85e5eb08141a072984bdc13132cbb16125b6d9899e915a
+  sha256: ada6ece0e5dc16ac11239b94fa70ee73ada73acd90fa8308d470b19eedf6950b
   url: camera-1.zip
 cessna172:
   title: Cessna 172P · JSBSim
   version: 1
-  path: res://extensions/cessna172/cessna_extension.gd
-  companion: true
+  entry: res://extensions/cessna172/cessna_extension.gd
   replay_visual: res://extensions/cessna172/cessna_view.tscn
   provides_vehicle: true
-  sha256: b462763d5004c3ab84e6f21459325343d0ddde2465803aca27ddea6a750a7f42
+  sha256: edac08d06d5bad7102038d275a775b3b1f3a37069c575edd2a65f15c2d44d868
   url: cessna172-1.zip
 collisions:
   title: Kollisionen
   version: 1
-  path: res://extensions/collisions/collisions.gd
-  companion: true
+  entry: res://extensions/collisions/collisions.gd
   base_scene: oschersleben
-  sha256: 29f6f8af38552a77bdb62b7d703bc5ccb997eb7b3802adebc8a08de10fb08eb6
+  sha256: 94ddacacb40f6c2f1b3ea672e34bb0e884de043d27141f6a2c249ec078688b69
   url: collisions-1.zip
 diagnostics:
   title: Diagnose
   version: 1
-  path: res://extensions/diagnostics/diagnostics.gd
-  companion: true
+  entry: res://extensions/diagnostics/diagnostics.gd
   sha256: f8c79725d8f56e44bd73fcc778c32217ea1df14cc8b7f730f92ee8350205ca02
   url: diagnostics-1.zip
 f15:
   title: F-15C Eagle · JSBSim
   version: 1
-  path: res://extensions/f15/f15_extension.gd
-  companion: true
+  entry: res://extensions/f15/f15_extension.gd
   provides_vehicle: true
+  extension_points:
+    cockpit.vsd:
+      vehicle: f15
+    cockpit.sit:
+      vehicle: f15
   replay_visual: res://extensions/f15/f15_view.tscn
   replay_adapter: res://extensions/f15/recording_playback.gd
-  sha256: fa8c42887035c23445e895f54e0d9b981454aea976d89d059493645aab003718
+  sha256: 89999df12748cba16c4a545523ebaf96246ab89cba91c823357cd7a7633b236a
   url: f15-1.zip
 flight_path_assist:
   title: Flugassistent
   version: 1
-  path: res://extensions/flight_path_assist/flight_path_assist.gd
-  companion: true
+  entry: res://extensions/flight_path_assist/flight_path_assist.gd
   vehicle: landspeeder
   sha256: 6904ed09cbdb73b1b6a17d5da86721cdaed34117b14efa61b0662c5a7590f210
   url: flight_path_assist-1.zip
 gamepad_monitor:
   title: Gamepad Monitor
   version: 1
-  path: res://extensions/gamepad_monitor/monitor.gd
-  companion: true
+  entry: res://extensions/gamepad_monitor/monitor.gd
   sha256: dde40a01728c961ed07e172fbca577cfc09aa72a3f002506228f829bb7cf9367
   url: gamepad_monitor-1.zip
 grip_feedback:
   title: Grip Feedback
   version: 1
-  path: res://extensions/grip_feedback/grip_feedback.gd
-  companion: true
+  entry: res://extensions/grip_feedback/grip_feedback.gd
   vehicle: landspeeder
   sha256: 7f836ec38b33809925bb4b0e32f7cf8ac169404aecb496d96b5e97de3febda7a
   url: grip_feedback-1.zip
 landspeeder:
   title: Landspeeder
   version: 1
-  companion: false
   bundled: true
   registration: res://extensions/landspeeder/register.gd
   default_vehicle: landspeeder
   replay_visual: res://extensions/landspeeder/landspeeder.tscn
-  sha256: 4774a6b5171423ac2da6ec8fbb7ddca366d3eda257586f1b5d1543829fac5444
+  sha256: 883fc22762926084358a62117d7181cae04343ab204a2f17c587fc7b3472822c
   url: landspeeder-1.zip
 multiplayer:
   title: Multiplayer
   version: 1
-  path: res://extensions/multiplayer/multiplayer_session.gd
-  companion: true
-  sha256: 07a3337b7bc1b1aa6ed5daea06e8f259f55f75641364f0b84f6358446c458d4e
+  entry: res://extensions/multiplayer/multiplayer_session.gd
+  sha256: 21887f88173fb79f72aa3390a3448c846939ecb23ffa8fcee0687cb11622b56b
   url: multiplayer-1.zip
+multiplayer_sit:
+  title: Multiplayer-SIT
+  version: 1
+  path: res://extensions/multiplayer_sit/sit_extension.gd
+  point: f15.cockpit.sit
+  requires: multiplayer
+  description: Rundumsicht auf Multiplayer-Flugzeuge im unteren linken Display der
+    F-15C. Steuerkreuz diagonal links unten vergrößert oder verkleinert die Anzeige.
+  sha256: 7809cc36cac6333cb392cfa2a98a706da583e2a3e0decba7278d4ab5ca93b481
+  url: multiplayer_sit-1.zip
 multiplayer_vsd:
   title: Multiplayer-VSD
   version: 1
   path: res://extensions/multiplayer_vsd/vsd_extension.gd
-  companion: false
-  vehicle: f15
+  point: f15.cockpit.vsd
   requires: multiplayer
   description: VSD im F-15C-Cockpit. Multiplayer zuerst aktivieren und einem Raum
     beitreten oder den Testflieger starten. Steuerkreuz links vergrößert das VSD in
     der Pilotensicht. Bei großem VSD wechselt jeder weitere Druck zwischen TWS und
     STT, sofern ein Kontakt erfasst werden kann.
-  sha256: cd55885d88a3c401958d56a5aecedc3738ad97c6e973f6e1ac549caa9db327f0
+  sha256: 2e554b7fbf375d2229048f63d384fcea22cea68b9d3894d738650cbbe1e5a767
   url: multiplayer_vsd-1.zip
 music:
   title: Musik
   version: 1
-  path: res://extensions/music/music.gd
-  companion: true
+  entry: res://extensions/music/music.gd
   description: Spielt lokal hinzugefügte Musik während der Simulation ab.
   sha256: 2a0af6faadff5d652fbe36493dc2c1d27c9ff13968e71108e982ffc8d59bf24e
   url: music-1.zip
 oschersleben:
   title: Oschersleben
   version: 1
-  companion: false
   bundled: true
   bases:
     oschersleben:
@@ -127,38 +128,33 @@ oschersleben:
       height_reference: 0
       height_datum: NHN
       reference_route: true
-  sha256: fbd34ad4c10752472b01155093d663c5a21f052eaceabaf78e26d2024430f294
+  sha256: 5ebdabb4cbbef1d3f92280f83011dba0dd9c3284760ebb95b242c0955953b3e8
   url: oschersleben-1.zip
 replay:
   title: Wiedergabe
   version: 1
-  path: res://extensions/replay/replay.gd
-  companion: true
+  entry: res://extensions/replay/replay.gd
   extra_for: vehicle
-  sha256: b2d604e205ddaa28077882b42562dc977356ba11bd2e3104c56acac814ad2471
+  sha256: 230e758802f9f49c22d31c736084547479b71ab315f46b308c6e76446c8077c3
   url: replay-1.zip
 ringflug:
   title: Ringparcours
   version: 1
-  path: res://extensions/ringflug/course.tscn
   component: res://extensions/ringflug/course.tscn
-  companion: false
   base_scene: oschersleben
   sha256: 4ef87c1f65e835abc4f22681caad350c13b60e5f6903fce243ffd90ef49f3a80
   url: ringflug-1.zip
 telemetry:
   title: Datenaufzeichnung
   version: 1
-  path: res://extensions/telemetry/data_recorder.gd
-  companion: true
+  entry: res://extensions/telemetry/data_recorder.gd
   extra_for: vehicle
-  sha256: aa10be98c593aa45740141f0b7d3101adafa0f67cdfef228043a312456f736a2
+  sha256: 061d2fb59b7a85204760890a39ce5dbdc08a9bf50def766a5b33f49c60dd16e0
   url: telemetry-1.zip
 video_export:
   title: Videoexport (Windows)
   version: 1
-  path: res://extensions/video_export/video_export.gd
-  companion: true
+  entry: res://extensions/video_export/video_export.gd
   description: Erstellt aus einer geöffneten Flugaufzeichnung ein MP4 mit der gewählten
     Kamera und dem Wiedergabeton. Benötigt FFmpeg.
   platform: windows
