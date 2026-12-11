@@ -12,7 +12,7 @@
     "version": 1,
     "entry": "res://extensions/camera/camera_extension.gd",
     "extra_for": "vehicle",
-    "sha256": "ada6ece0e5dc16ac11239b94fa70ee73ada73acd90fa8308d470b19eedf6950b",
+    "sha256": "92ea8142fbb5557b76745903e93fe3d4d1776e3b644bc6c7fecbaac243406f65",
     "url": "camera-1.zip"
   },
   "cessna172": {
@@ -54,7 +54,7 @@
     },
     "replay_visual": "res://extensions/f15/f15_view.tscn",
     "replay_adapter": "res://extensions/f15/recording_playback.gd",
-    "sha256": "89999df12748cba16c4a545523ebaf96246ab89cba91c823357cd7a7633b236a",
+    "sha256": "eb5322e27d42e5e1f7f240aa15a33ebb25ce7811bdac42d9fc40bf74f547bd71",
     "url": "f15-1.zip"
   },
   "flight_path_assist": {
@@ -87,7 +87,7 @@
     "registration": "res://extensions/landspeeder/register.gd",
     "default_vehicle": "landspeeder",
     "replay_visual": "res://extensions/landspeeder/landspeeder.tscn",
-    "sha256": "883fc22762926084358a62117d7181cae04343ab204a2f17c587fc7b3472822c",
+    "sha256": "a3b65a43ba1a6500f30b6834e16ffe9daf1bf34da2f61008cb124e12fce9d529",
     "url": "landspeeder-1.zip"
   },
   "multiplayer": {
@@ -145,7 +145,7 @@
         "reference_route": true
       }
     },
-    "sha256": "5ebdabb4cbbef1d3f92280f83011dba0dd9c3284760ebb95b242c0955953b3e8",
+    "sha256": "de111c2a1980b9a34f41e7b6baf63f3d6701b0768d5003809667ed1a5acf0717",
     "url": "oschersleben-1.zip"
   },
   "replay": {
