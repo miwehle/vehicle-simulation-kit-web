@@ -2,47 +2,46 @@
   "base_scene_installer": {
     "title": "Basisszenen-Installer",
     "version": 1,
-    "entry": "res://extensions/base_scene_installer/installer.gd",
     "extra_for": "base",
-    "sha256": "a42f1693c5a0086b776298148c1f84a1a21d7d03a44811f7b78d811809655b9b",
+    "entry": "res://extensions/base_scene_installer/extension.gd",
+    "sha256": "1bfddff909c84ab5448d655185e8a7d1e6d0e4b89898ab74e358f5db4ab16087",
     "url": "base_scene_installer-1.zip"
   },
   "camera": {
     "title": "Kamera",
     "version": 1,
-    "entry": "res://extensions/camera/camera_extension.gd",
     "extra_for": "vehicle",
-    "sha256": "92ea8142fbb5557b76745903e93fe3d4d1776e3b644bc6c7fecbaac243406f65",
+    "entry": "res://extensions/camera/extension.gd",
+    "sha256": "3de0837eb6f3b9c002f79399e920ef17665eded7f2dc8b08e0f729b9e79b9541",
     "url": "camera-1.zip"
   },
   "cessna172": {
     "title": "Cessna 172P · JSBSim",
     "version": 1,
-    "entry": "res://extensions/cessna172/cessna_extension.gd",
     "replay_visual": "res://extensions/cessna172/cessna_view.tscn",
     "provides_vehicle": true,
-    "sha256": "edac08d06d5bad7102038d275a775b3b1f3a37069c575edd2a65f15c2d44d868",
+    "entry": "res://extensions/cessna172/extension.gd",
+    "sha256": "f00593bbb2b121db1463b25f7c50286fa8c65002aa904c5cda72b92e9371fd6e",
     "url": "cessna172-1.zip"
   },
   "collisions": {
     "title": "Kollisionen",
     "version": 1,
-    "entry": "res://extensions/collisions/collisions.gd",
     "base_scene": "oschersleben",
-    "sha256": "94ddacacb40f6c2f1b3ea672e34bb0e884de043d27141f6a2c249ec078688b69",
+    "entry": "res://extensions/collisions/extension.gd",
+    "sha256": "b85ebe3a74f29f4061f1480f6d12841993d23d59ba1cdc028a2039a6c4588cc8",
     "url": "collisions-1.zip"
   },
   "diagnostics": {
     "title": "Diagnose",
     "version": 1,
-    "entry": "res://extensions/diagnostics/diagnostics.gd",
-    "sha256": "f8c79725d8f56e44bd73fcc778c32217ea1df14cc8b7f730f92ee8350205ca02",
+    "entry": "res://extensions/diagnostics/extension.gd",
+    "sha256": "1edd28ac70d917b7c64a6466a12bae5dbe3d0f5901cd5d5c000b93de6c160c40",
     "url": "diagnostics-1.zip"
   },
   "f15": {
     "title": "F-15C Eagle · JSBSim",
     "version": 1,
-    "entry": "res://extensions/f15/f15_extension.gd",
     "provides_vehicle": true,
     "extension_points": {
       "cockpit.vsd": {
@@ -54,30 +53,31 @@
     },
     "replay_visual": "res://extensions/f15/f15_view.tscn",
     "replay_adapter": "res://extensions/f15/recording_playback.gd",
-    "sha256": "eb5322e27d42e5e1f7f240aa15a33ebb25ce7811bdac42d9fc40bf74f547bd71",
+    "entry": "res://extensions/f15/extension.gd",
+    "sha256": "239eb85719244084a1eef529616cfe91520eb2d315c2c73b9a86109e63129f9a",
     "url": "f15-1.zip"
   },
   "flight_path_assist": {
     "title": "Flugassistent",
     "version": 1,
-    "entry": "res://extensions/flight_path_assist/flight_path_assist.gd",
     "vehicle": "landspeeder",
-    "sha256": "6904ed09cbdb73b1b6a17d5da86721cdaed34117b14efa61b0662c5a7590f210",
+    "entry": "res://extensions/flight_path_assist/extension.gd",
+    "sha256": "2ee32e7c87178325fa3dd9bc9c027e180be08bd14f2085df4b8843cf7b226f49",
     "url": "flight_path_assist-1.zip"
   },
   "gamepad_monitor": {
     "title": "Gamepad Monitor",
     "version": 1,
-    "entry": "res://extensions/gamepad_monitor/monitor.gd",
-    "sha256": "dde40a01728c961ed07e172fbca577cfc09aa72a3f002506228f829bb7cf9367",
+    "entry": "res://extensions/gamepad_monitor/extension.gd",
+    "sha256": "448527cd52aaee3f08de0a214ae9577ad623b8fbac1bbf108950a82cf9c0cb25",
     "url": "gamepad_monitor-1.zip"
   },
   "grip_feedback": {
     "title": "Grip Feedback",
     "version": 1,
-    "entry": "res://extensions/grip_feedback/grip_feedback.gd",
     "vehicle": "landspeeder",
-    "sha256": "7f836ec38b33809925bb4b0e32f7cf8ac169404aecb496d96b5e97de3febda7a",
+    "entry": "res://extensions/grip_feedback/extension.gd",
+    "sha256": "275cd7d60c006bdf297f66c84c6f4ea7cd809b02c007e93c6813c2c24f5bb7fe",
     "url": "grip_feedback-1.zip"
   },
   "landspeeder": {
@@ -87,42 +87,42 @@
     "registration": "res://extensions/landspeeder/register.gd",
     "default_vehicle": "landspeeder",
     "replay_visual": "res://extensions/landspeeder/landspeeder.tscn",
-    "sha256": "4eea61a929a1d0a72257368592a22993e026c93b58d791c137eb0a99892c0980",
+    "sha256": "cdd61058f075c0990a8da85b089ac6a768b2cfdd4af6638a6913150bf1cf72e8",
     "url": "landspeeder-1.zip"
   },
   "multiplayer": {
     "title": "Multiplayer",
     "version": 1,
-    "entry": "res://extensions/multiplayer/multiplayer_session.gd",
-    "sha256": "21887f88173fb79f72aa3390a3448c846939ecb23ffa8fcee0687cb11622b56b",
+    "entry": "res://extensions/multiplayer/extension.gd",
+    "sha256": "fea458f2a1ac7e4bc2359bca0ae269d2b412f37ea6b1361a23bf4f0a835ffec6",
     "url": "multiplayer-1.zip"
   },
   "multiplayer_sit": {
     "title": "Multiplayer-SIT",
     "version": 1,
-    "path": "res://extensions/multiplayer_sit/sit_extension.gd",
     "point": "f15.cockpit.sit",
     "requires": "multiplayer",
     "description": "Rundumsicht auf Multiplayer-Flugzeuge im unteren linken Display der F-15C. Steuerkreuz diagonal links unten vergrößert oder verkleinert die Anzeige.",
-    "sha256": "7809cc36cac6333cb392cfa2a98a706da583e2a3e0decba7278d4ab5ca93b481",
+    "path": "res://extensions/multiplayer_sit/extension.gd",
+    "sha256": "78fe4e558994012f970b26936a46699195507fe52565197e9bc50fca179c16d1",
     "url": "multiplayer_sit-1.zip"
   },
   "multiplayer_vsd": {
     "title": "Multiplayer-VSD",
     "version": 1,
-    "path": "res://extensions/multiplayer_vsd/vsd_extension.gd",
     "point": "f15.cockpit.vsd",
     "requires": "multiplayer",
     "description": "VSD im F-15C-Cockpit. Multiplayer zuerst aktivieren und einem Raum beitreten oder den Testflieger starten. Steuerkreuz links vergrößert das VSD in der Pilotensicht. Bei großem VSD wechselt jeder weitere Druck zwischen TWS und STT, sofern ein Kontakt erfasst werden kann.",
-    "sha256": "2e554b7fbf375d2229048f63d384fcea22cea68b9d3894d738650cbbe1e5a767",
+    "path": "res://extensions/multiplayer_vsd/extension.gd",
+    "sha256": "ace82b24c0c5ba9b60629ed38db6a31590189f9b6cbc65952762c4f9edccc9b4",
     "url": "multiplayer_vsd-1.zip"
   },
   "music": {
     "title": "Musik",
     "version": 1,
-    "entry": "res://extensions/music/music.gd",
     "description": "Spielt lokal hinzugefügte Musik während der Simulation ab.",
-    "sha256": "2a0af6faadff5d652fbe36493dc2c1d27c9ff13968e71108e982ffc8d59bf24e",
+    "entry": "res://extensions/music/extension.gd",
+    "sha256": "332a2fb8f2f0467495271e8825f56343dcadbd0ada3cb4a260eca4fd081c85b2",
     "url": "music-1.zip"
   },
   "oschersleben": {
@@ -145,15 +145,15 @@
         "reference_route": true
       }
     },
-    "sha256": "c94131db719c52ae29a262c12b3cae79d8b45102aaef0e13e14984cb6ac5e016",
+    "sha256": "bbf6bdc70148c6106fabc941cb23b81c908fe1903dfe832eb23659a0883c3cf8",
     "url": "oschersleben-1.zip"
   },
   "replay": {
     "title": "Wiedergabe",
     "version": 1,
-    "entry": "res://extensions/replay/replay.gd",
     "extra_for": "vehicle",
-    "sha256": "230e758802f9f49c22d31c736084547479b71ab315f46b308c6e76446c8077c3",
+    "entry": "res://extensions/replay/extension.gd",
+    "sha256": "35e19f7aad85559a32e6756481dae2b4055056a7f4239f53bc2f2381d0474e51",
     "url": "replay-1.zip"
   },
   "ringflug": {
@@ -161,24 +161,24 @@
     "version": 1,
     "component": "res://extensions/ringflug/course.tscn",
     "base_scene": "oschersleben",
-    "sha256": "4ef87c1f65e835abc4f22681caad350c13b60e5f6903fce243ffd90ef49f3a80",
+    "sha256": "ec079f8704b23d4c4a03b1d441ccd7b75a2ce59d92d01ae7037211e58ae746fa",
     "url": "ringflug-1.zip"
   },
   "telemetry": {
     "title": "Datenaufzeichnung",
     "version": 1,
-    "entry": "res://extensions/telemetry/data_recorder.gd",
     "extra_for": "vehicle",
-    "sha256": "061d2fb59b7a85204760890a39ce5dbdc08a9bf50def766a5b33f49c60dd16e0",
+    "entry": "res://extensions/telemetry/extension.gd",
+    "sha256": "3ad8761b4634c62af77a303d06a03a78ab2f450eecfc0734b714b262d2f64daf",
     "url": "telemetry-1.zip"
   },
   "video_export": {
     "title": "Videoexport (Windows)",
     "version": 1,
-    "entry": "res://extensions/video_export/video_export.gd",
     "description": "Erstellt aus einer geöffneten Flugaufzeichnung ein MP4 mit der gewählten Kamera und dem Wiedergabeton. Benötigt FFmpeg.",
     "platform": "windows",
-    "sha256": "37bba0d945a597530bf55f206deedbc8fb00c5a08a77cfe871732cb049291ae0",
+    "entry": "res://extensions/video_export/extension.gd",
+    "sha256": "db96f4d03d9adc239056a18e8bbf1c0cad18092c086274a0d6dbdd30d7bb372e",
     "url": "video_export-1.zip"
   }
 }
