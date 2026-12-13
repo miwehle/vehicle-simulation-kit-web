@@ -30,9 +30,13 @@ def latest_tekapo_assets(pages):
     if len(assets) != 1 or assets[0]["state"] != "uploaded":
         raise ValueError(f"{release['tag_name']} must contain one uploaded Tekapo streaming ZIP")
     jpeg = assets[0]
-    bc1_name = jpeg["name"].removesuffix(".zip") + "-bc1.zip"
-    bc1 = next((asset for candidate in releases for asset in candidate["assets"]
-                if asset["name"] == bc1_name and asset["state"] == "uploaded"), None)
+    bc1_versions = []
+    for candidate in releases:
+        for asset in candidate["assets"]:
+            match = re.fullmatch(rf"{LANDSCAPE}-([0-9]+)-bc1\.zip", asset["name"])
+            if match and asset["state"] == "uploaded":
+                bc1_versions.append((int(match[1]), asset))
+    _, bc1 = max(bc1_versions, key=lambda version: version[0], default=(0, None))
     return jpeg, bc1
 
 
