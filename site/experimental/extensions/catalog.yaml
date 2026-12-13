@@ -3,7 +3,7 @@ base_scene_installer:
   version: 1
   extra_for: base
   entry: res://extensions/base_scene_installer/extension.gd
-  sha256: 1bfddff909c84ab5448d655185e8a7d1e6d0e4b89898ab74e358f5db4ab16087
+  sha256: 649418d14f070c7de450acebbcd95e58717d37195f9b523068e08e6c0c44ccf8
   url: base_scene_installer-1.zip
 camera:
   title: Kamera
@@ -18,7 +18,7 @@ cessna172:
   replay_visual: res://extensions/cessna172/cessna_view.tscn
   provides_vehicle: true
   entry: res://extensions/cessna172/extension.gd
-  sha256: f00593bbb2b121db1463b25f7c50286fa8c65002aa904c5cda72b92e9371fd6e
+  sha256: 871a15dd05b7d31b0ea1687b6a01dc714f846db122e6096e2a5600fe031e036d
   url: cessna172-1.zip
 collisions:
   title: Kollisionen
@@ -45,7 +45,7 @@ f15:
   replay_visual: res://extensions/f15/f15_view.tscn
   replay_adapter: res://extensions/f15/recording_playback.gd
   entry: res://extensions/f15/extension.gd
-  sha256: 239eb85719244084a1eef529616cfe91520eb2d315c2c73b9a86109e63129f9a
+  sha256: dc6d01cab26c9686ed7457a892808260409d166f8c723b629640f89455d091e6
   url: f15-1.zip
 flight_path_assist:
   title: Flugassistent
@@ -74,7 +74,7 @@ landspeeder:
   registration: res://extensions/landspeeder/register.gd
   default_vehicle: landspeeder
   replay_visual: res://extensions/landspeeder/landspeeder.tscn
-  sha256: cdd61058f075c0990a8da85b089ac6a768b2cfdd4af6638a6913150bf1cf72e8
+  sha256: 7f74ee43383f38c036a13a411970aef84d8b559c2d4ecabb757bb92ada96ee7a
   url: landspeeder-1.zip
 multiplayer:
   title: Multiplayer
@@ -128,7 +128,7 @@ oschersleben:
       height_reference: 0
       height_datum: NHN
       reference_route: true
-  sha256: bbf6bdc70148c6106fabc941cb23b81c908fe1903dfe832eb23659a0883c3cf8
+  sha256: 417536b85f6c24647f815dae81a784b916109f132952a4f5e45e6a28ec2a4b84
   url: oschersleben-1.zip
 replay:
   title: Wiedergabe
