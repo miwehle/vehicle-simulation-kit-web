@@ -8,6 +8,8 @@ on:
       - "design/**"
       - ".github/workflows/pages.yml"
       - "scripts/prepare_flight_profiles.py"
+      - "scripts/install_web_exports.py"
+      - ".github/web-builds/**"
   workflow_dispatch:
 
 permissions:
@@ -32,6 +34,9 @@ jobs:
       - uses: actions/checkout@v6
 
       - uses: actions/configure-pages@v5
+
+      - name: Assemble protected web exports
+        run: python3 scripts/install_web_exports.py "${{ github.repository }}" .github/web-builds site
 
       - name: Include design previews
         run: cp -R design site/design
