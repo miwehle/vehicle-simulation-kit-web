@@ -44,7 +44,9 @@ def main(repository, manifests, site):
         digest = data["sha256"]
         if not re.fullmatch(r"[a-f0-9]{12}", build) or not re.fullmatch(r"[a-f0-9]{64}", digest):
             raise ValueError(f"Invalid Web build manifest: {manifest}")
-        tag = f"web-{channel}-{build}"
+        tag = data["tag"]
+        if not re.fullmatch(rf"web-{channel}-{build}-[0-9]+-[0-9]+", tag):
+            raise ValueError(f"Invalid Web release tag: {manifest}")
         with tempfile.TemporaryDirectory(prefix="pages-web-") as directory:
             archive = Path(directory) / "web-export.zip"
             subprocess.run(
