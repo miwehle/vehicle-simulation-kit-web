@@ -38,6 +38,8 @@ f15:
   version: 1
   provides_vehicle: true
   extension_points:
+    condensation:
+      vehicle: f15
     cockpit.vsd:
       vehicle: f15
     cockpit.sit:
@@ -45,8 +47,17 @@ f15:
   replay_visual: res://extensions/f15/f15_view.tscn
   replay_adapter: res://extensions/f15/recording_playback.gd
   entry: res://extensions/f15/extension.gd
-  sha256: dc6d01cab26c9686ed7457a892808260409d166f8c723b629640f89455d091e6
+  sha256: 77cedc46983e07d2205177138de674e81069f89249d183e0be95a5b6616561ef
   url: f15-1.zip
+f15_wingtip_condensation:
+  title: Kondensationsspuren · F-15
+  version: 1
+  point: f15.condensation
+  description: Flügelspitzen-Spuren, Triebwerks-Kondensstreifen und Tragflächenschleier.
+    Das Wetter lässt sich im Fahrzeuge-Tab für die Szene einstellen.
+  path: res://extensions/f15_wingtip_condensation/extension.gd
+  sha256: 1a48010232c53f260bb2aa320c9950324b6a5a73ce25b88aee6a8670a143842a
+  url: f15_wingtip_condensation-1.zip
 flight_path_assist:
   title: Flugassistent
   version: 1
@@ -74,7 +85,7 @@ landspeeder:
   registration: res://extensions/landspeeder/register.gd
   default_vehicle: landspeeder
   replay_visual: res://extensions/landspeeder/landspeeder.tscn
-  sha256: 633e771ca9983330cbf8fe80cc635eb1ea63573417711dcc58249f97c6889b27
+  sha256: 8b9ba9063cffc7b924b93ee683d2a0a2f65c4b6d3d2f43fb4e659d4a236b871a
   url: landspeeder-1.zip
 multiplayer:
   title: Multiplayer
@@ -128,14 +139,14 @@ oschersleben:
       height_reference: 0
       height_datum: NHN
       reference_route: true
-  sha256: 37efaefa072b7a1bdbfcad6defc99b16b53fc26b7902d14b120083e6c923f184
+  sha256: be8f1ca454446a10dea447108110478bdc7972006ce74bac304c6eb6b42c0c9e
   url: oschersleben-1.zip
 replay:
   title: Wiedergabe
   version: 1
   extra_for: vehicle
   entry: res://extensions/replay/extension.gd
-  sha256: 35e19f7aad85559a32e6756481dae2b4055056a7f4239f53bc2f2381d0474e51
+  sha256: 5691265d8e1efc619477bcbafd1db04f5d0f89bb43101b87d8a335899b9aabb7
   url: replay-1.zip
 ringflug:
   title: Ringparcours
