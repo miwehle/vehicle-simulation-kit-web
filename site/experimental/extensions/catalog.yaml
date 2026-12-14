@@ -85,7 +85,7 @@ landspeeder:
   registration: res://extensions/landspeeder/register.gd
   default_vehicle: landspeeder
   replay_visual: res://extensions/landspeeder/landspeeder.tscn
-  sha256: a53c8343b4b71835a08ac893804be3101523d0f654d2ed845484f077808282a5
+  sha256: 8b9ba9063cffc7b924b93ee683d2a0a2f65c4b6d3d2f43fb4e659d4a236b871a
   url: landspeeder-1.zip
 multiplayer:
   title: Multiplayer
@@ -139,7 +139,7 @@ oschersleben:
       height_reference: 0
       height_datum: NHN
       reference_route: true
-  sha256: c4402dad7f35dbbf4de37e95da79460ced576bc586f45a9aa9ce4211f004761c
+  sha256: be8f1ca454446a10dea447108110478bdc7972006ce74bac304c6eb6b42c0c9e
   url: oschersleben-1.zip
 replay:
   title: Wiedergabe
