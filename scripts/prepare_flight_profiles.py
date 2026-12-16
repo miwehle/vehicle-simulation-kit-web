@@ -36,11 +36,14 @@ def latest_tekapo_assets(pages):
             match = re.fullmatch(rf"{LANDSCAPE}-([0-9]+)-bc1\.zip", asset["name"])
             if match and asset["state"] == "uploaded":
                 bc1_versions.append((int(match[1]), asset))
-    _, bc1 = max(bc1_versions, key=lambda version: version[0], default=(0, None))
-    return jpeg, bc1
+    version, bc1 = max(bc1_versions, key=lambda version: version[0], default=(0, None))
+    web_name = f"{LANDSCAPE}-{version}-bc1-web.zip"
+    bc1_web = next((asset for candidate in releases for asset in candidate["assets"]
+                    if asset["name"] == web_name and asset["state"] == "uploaded"), None)
+    return jpeg, bc1, bc1_web
 
 
-def prepare(site, asset, bc1=None):
+def prepare(site, asset, bc1=None, bc1_web=None):
     extensions = site / "experimental/extensions"
     catalog = json.loads((extensions / "catalog.json").read_text(encoding="utf-8"))
     for extension in ("base_scene_installer", *(id for _, id, _ in FLIGHTS)):
@@ -69,16 +72,21 @@ def prepare(site, asset, bc1=None):
     for filename, aircraft, title in FLIGHTS:
         profile = dict(api=1, title=title, vehicle=aircraft, extension=aircraft, base=LANDSCAPE, package=description)
         (area / filename).write_text(json.dumps(profile) + "\n", encoding="utf-8", newline="\n")
-    write_downloads(site, asset, bc1)
+    write_downloads(site, asset, bc1, bc1_web)
 
 
-def write_downloads(site, jpeg, bc1):
+def write_downloads(site, jpeg, bc1, bc1_web):
     def download(format_id, name, asset):
         if asset is None:
             return f'<p id="{format_id}">{name} ist noch nicht veröffentlicht.</p>'
         url = escape(asset["browser_download_url"], quote=True)
         size = f'{round(asset["size"] / 1_000_000):,}'.replace(",", ".")
         return f'<p id="{format_id}"><a href="{url}">{name} herunterladen</a> ({size} MB)</p>'
+
+    web = ""
+    if bc1_web:
+        link = download("bc1-web", "Tekapo-Webpaket (BC1)", bc1_web)
+        web = f"{link}<p>In der Web-App unter Workbench → Erweiterungen → Basisszenen-Installer → Tekapo-Webpaket aus Datei installieren auswählen.</p>"
 
     text = f"""<!doctype html>
 <html lang="de">
@@ -90,9 +98,10 @@ body {{ font: 1.1rem/1.5 system-ui; max-width: 42rem; margin: 3rem auto; padding
 a {{ color: #65d8ff; }} p:target {{ border-inline-start: .2rem solid #65d8ff; padding-inline-start: .75rem; }}
 </style>
 <h1>Lake Tekapo herunterladen</h1>
-{download("bc1", "BC1", bc1)}
+{web}
+{download("bc1", "BC1 · Komplettpaket", bc1)}
 {download("jpeg", "JPEG", jpeg)}
-<p>Wähle die ZIP-Datei in VeSKi unter Workbench → Erweiterungen → Basisszenen-Installer → Aus Datei installieren aus.</p>
+<p>Wähle das Komplettpaket oder das JPEG-Paket in VeSKi unter Workbench → Erweiterungen → Basisszenen-Installer → Aus Datei installieren aus.</p>
 </html>
 """
     (site / "tekapo-downloads.html").write_text(text, encoding="utf-8", newline="\n")
