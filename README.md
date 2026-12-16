@@ -17,4 +17,4 @@ gepflegt.
 
 Beim Pages-Deploy wird das neueste veröffentlichte Tekapo-Release mit einem Tag nach dem Muster `bases-tekapo-full-detail-streaming-*` verwendet. Es liefert ein ZIP namens `tekapo_full_detail_streaming-<Version>.zip`. GitHub liefert Größe und SHA-256 des Assets. Der Deploy prüft das ZIP und erzeugt die beiden Flugprofile mit demselben Landschaftspaket.
 
-Der Deploy erzeugt auch die [Tekapo-Downloadseite](https://miwehle.github.io/vehicle-simulation-kit-web/tekapo-downloads.html). Für BC1 verwendet sie das veröffentlichte Asset `tekapo_full_detail_streaming-<Version>-bc1.zip` mit der höchsten Paketversion. Die JPEG-Version für die Fluglinks wird separat gewählt. Die Downloadlinks zeigen direkt auf die Release-Assets.
+Der Deploy erzeugt auch die [Tekapo-Downloadseite](https://miwehle.github.io/vehicle-simulation-kit-web/tekapo-downloads.html). Das gemeinsame Paket für Web und Desktop heißt `tekapo_full_detail_streaming-<Version>-bc1-web.zip`. Die Seite wählt seine höchste veröffentlichte Version unabhängig vom älteren BC1-Komplettpaket und vom JPEG-Paket für die Fluglinks. Die Downloadlinks zeigen direkt auf die Release-Assets.

@@ -30,17 +30,16 @@ def latest_tekapo_assets(pages):
     if len(assets) != 1 or assets[0]["state"] != "uploaded":
         raise ValueError(f"{release['tag_name']} must contain one uploaded Tekapo streaming ZIP")
     jpeg = assets[0]
-    bc1_versions = []
-    for candidate in releases:
-        for asset in candidate["assets"]:
-            match = re.fullmatch(rf"{LANDSCAPE}-([0-9]+)-bc1\.zip", asset["name"])
-            if match and asset["state"] == "uploaded":
-                bc1_versions.append((int(match[1]), asset))
-    version, bc1 = max(bc1_versions, key=lambda version: version[0], default=(0, None))
-    web_name = f"{LANDSCAPE}-{version}-bc1-web.zip"
-    bc1_web = next((asset for candidate in releases for asset in candidate["assets"]
-                    if asset["name"] == web_name and asset["state"] == "uploaded"), None)
-    return jpeg, bc1, bc1_web
+    def latest_bc1(suffix):
+        versions = []
+        for candidate in releases:
+            for asset in candidate["assets"]:
+                match = re.fullmatch(rf"{LANDSCAPE}-([0-9]+)-bc1{suffix}\.zip", asset["name"])
+                if match and asset["state"] == "uploaded":
+                    versions.append((int(match[1]), asset))
+        return max(versions, key=lambda version: version[0], default=(0, None))[1]
+
+    return jpeg, latest_bc1(""), latest_bc1("-web")
 
 
 def prepare(site, asset, bc1=None, bc1_web=None):
@@ -85,8 +84,8 @@ def write_downloads(site, jpeg, bc1, bc1_web):
 
     web = ""
     if bc1_web:
-        link = download("bc1-web", "Tekapo-Webpaket (BC1)", bc1_web)
-        web = f"{link}<p>In der Web-App unter Workbench → Erweiterungen → Basisszenen-Installer → Tekapo-Webpaket aus Datei installieren auswählen.</p>"
+        link = download("bc1-web", "Tekapo-Paket für Web und Desktop (BC1)", bc1_web)
+        web = f"{link}<p>Öffne in VeSKi die Workbench → Erweiterungen → Basisszenen-Installer. Wähle im Browser „Tekapo-Webpaket aus Datei installieren …“ und in der aktuellen Desktop-App „Aus Datei installieren …“.</p>"
 
     text = f"""<!doctype html>
 <html lang="de">
@@ -99,7 +98,7 @@ a {{ color: #65d8ff; }} p:target {{ border-inline-start: .2rem solid #65d8ff; pa
 </style>
 <h1>Lake Tekapo herunterladen</h1>
 {web}
-{download("bc1", "BC1 · Komplettpaket", bc1)}
+{download("bc1", "BC1 · Komplettpaket für ältere Desktop-Versionen", bc1)}
 {download("jpeg", "JPEG", jpeg)}
 <p>Wähle das Komplettpaket oder das JPEG-Paket in VeSKi unter Workbench → Erweiterungen → Basisszenen-Installer → Aus Datei installieren aus.</p>
 </html>
