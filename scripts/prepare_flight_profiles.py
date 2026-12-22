@@ -54,7 +54,13 @@ def latest_tekapo_assets(pages):
 
 def prepare(site, asset, bc1=None, bc1_web=None, bc1_update=None):
     extensions = site / "experimental/extensions"
-    catalog = json.loads((extensions / "catalog.json").read_text(encoding="utf-8"))
+    catalog_path = extensions / "catalog.yaml"
+    if catalog_path.is_file():
+        features = json.loads(catalog_path.read_text(encoding="utf-8"))
+        catalog = {entry["id"]: entry for feature in features for entry in feature["extensions"]}
+    else:
+        # Already published exports still carry the previous catalog format.
+        catalog = json.loads((extensions / "catalog.json").read_text(encoding="utf-8"))
     for extension in ("base_scene_installer", *(id for _, id, _ in FLIGHTS)):
         package = catalog.get(extension, {}).get("url")
         if not package or not (extensions / package).is_file():
