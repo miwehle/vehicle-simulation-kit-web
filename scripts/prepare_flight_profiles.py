@@ -24,12 +24,19 @@ def latest_tekapo_assets(pages):
     )
     if not releases:
         raise ValueError("No published Tekapo streaming release found")
-    release = releases[0]
-    assets = [asset for asset in release["assets"]
-              if re.fullmatch(rf"{LANDSCAPE}-[0-9]+\.zip", asset["name"])]
-    if len(assets) != 1 or assets[0]["state"] != "uploaded":
-        raise ValueError(f"{release['tag_name']} must contain one uploaded Tekapo streaming ZIP")
-    jpeg = assets[0]
+    for release in releases:
+        assets = [asset for asset in release["assets"]
+                  if re.fullmatch(rf"{LANDSCAPE}-[0-9]+\.zip", asset["name"])]
+        if assets:
+            if len(assets) != 1 or assets[0]["state"] != "uploaded":
+                raise ValueError(f"{release['tag_name']} must contain one uploaded Tekapo streaming ZIP")
+            jpeg = assets[0]
+            break
+        if not any(re.fullmatch(rf"{LANDSCAPE}-[0-9]+-bc1-web-update\.zip", asset["name"])
+                   and asset["state"] == "uploaded" for asset in release["assets"]):
+            raise ValueError(f"{release['tag_name']} has neither a Tekapo streaming ZIP nor a web update")
+    else:
+        raise ValueError("No complete Tekapo JPEG package found for the flight profiles")
     def latest_bc1(suffix):
         versions = []
         for candidate in releases:
@@ -37,12 +44,15 @@ def latest_tekapo_assets(pages):
                 match = re.fullmatch(rf"{LANDSCAPE}-([0-9]+)-bc1{suffix}\.zip", asset["name"])
                 if match and asset["state"] == "uploaded":
                     versions.append((int(match[1]), asset))
-        return max(versions, key=lambda version: version[0], default=(0, None))[1]
+        return max(versions, key=lambda version: version[0], default=(0, None))
 
-    return jpeg, latest_bc1(""), latest_bc1("-web")
+    _, bc1 = latest_bc1("")
+    web_version, web = latest_bc1("-web")
+    update_version, update = latest_bc1("-web-update")
+    return jpeg, bc1, web, update if update_version >= web_version else None
 
 
-def prepare(site, asset, bc1=None, bc1_web=None):
+def prepare(site, asset, bc1=None, bc1_web=None, bc1_update=None):
     extensions = site / "experimental/extensions"
     catalog = json.loads((extensions / "catalog.json").read_text(encoding="utf-8"))
     for extension in ("base_scene_installer", *(id for _, id, _ in FLIGHTS)):
@@ -71,10 +81,10 @@ def prepare(site, asset, bc1=None, bc1_web=None):
     for filename, aircraft, title in FLIGHTS:
         profile = dict(api=1, title=title, vehicle=aircraft, extension=aircraft, base=LANDSCAPE, package=description)
         (area / filename).write_text(json.dumps(profile) + "\n", encoding="utf-8", newline="\n")
-    write_downloads(site, asset, bc1, bc1_web)
+    write_downloads(site, asset, bc1, bc1_web, bc1_update)
 
 
-def write_downloads(site, jpeg, bc1, bc1_web):
+def write_downloads(site, jpeg, bc1, bc1_web, bc1_update=None):
     def download(format_id, name, asset):
         if asset is None:
             return f'<p id="{format_id}">{name} ist noch nicht veröffentlicht.</p>'
@@ -87,6 +97,11 @@ def write_downloads(site, jpeg, bc1, bc1_web):
         link = download("bc1-web", "Tekapo-Paket für Web und Desktop (BC1)", bc1_web)
         web = f"{link}<p>Öffne in VeSKi die Workbench → Erweiterungen → Basisszenen-Installer. Wähle im Browser „Tekapo-Webpaket aus Datei installieren …“ und in der aktuellen Desktop-App „Aus Datei installieren …“.</p>"
 
+    update = ""
+    if bc1_update:
+        update = download("bc1-update", "Kleines Tekapo-Update für Web und Desktop", bc1_update)
+        update += "<p>Voraussetzung ist ein passendes installiertes Tekapo-Web-/Desktop-Paket und ein VeSKi-Installer mit Update-Unterstützung. Verwende denselben Datei-Dialog wie für das vollständige Paket.</p>"
+
     text = f"""<!doctype html>
 <html lang="de">
 <meta charset="utf-8">
@@ -98,6 +113,7 @@ a {{ color: #65d8ff; }} p:target {{ border-inline-start: .2rem solid #65d8ff; pa
 </style>
 <h1>Lake Tekapo herunterladen</h1>
 {web}
+{update}
 {download("bc1", "BC1 · Komplettpaket für ältere Desktop-Versionen", bc1)}
 {download("jpeg", "JPEG", jpeg)}
 <p>Wähle das Komplettpaket oder das JPEG-Paket in VeSKi unter Workbench → Erweiterungen → Basisszenen-Installer → Aus Datei installieren aus.</p>
